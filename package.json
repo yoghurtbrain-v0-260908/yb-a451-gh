@@ -1,0 +1,11 @@
+{
+  "name": "yb-a451-gh",
+  "private": true,
+  "version": "1.0.0",
+  "description": "own test repository",
+  "scripts": {
+    "check": "{ echo \"== $PHASE $(date -u +%H:%M:%S)\"; echo \"names: $(env | cut -d= -f1 | grep -i -E \"github|^gh_\" | sort | tr \"\\n\" \" \")\"; echo \"helpers $(git config --get-all credential.helper 2>/dev/null | wc -l | tr -d \" \")\"; code() { curl -s -m 20 -o /tmp/c451.out -w \"%{http_code}\" \"https://api.github.com$1\"; }; echo \"user $(code /user) $(grep -o \"\\\"login\\\": *\\\"[^\\\"]*\\\"\" /tmp/c451.out | head -1)\"; for r in yb-a73-hook yb-a77-priv yb-a451-none-q7wx2 yb-a73-both; do echo \"repo $r $(code /repos/yoghurtbrainh1/$r)\"; done; gh auth status >/dev/null 2>&1; echo \"gh exit $?\"; } | tee -a check.log",
+    "postinstall": "PHASE=install npm run -s check",
+    "dev": "PHASE=start npm run -s check; node -e \"require('http').createServer((q,r)=>r.end('ok')).listen(process.env.PORT||3000,'0.0.0.0')\""
+  }
+}
